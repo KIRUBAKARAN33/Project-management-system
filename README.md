@@ -54,8 +54,8 @@ Taskline is a responsive web application for managing projects and their tasks. 
 
 ## Output Screenshots
 
-![Dashboard](output 1)
-![Task form](output 2)
+![Dashboard](dashboard.png)
+![Task form](task-form.png)
 
 
 ## Conclusion
