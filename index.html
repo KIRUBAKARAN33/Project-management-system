@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskline | Project Management</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,750&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="assets/icon.svg" alt="" width="32" height="32"><h1>Taskline</h1></div>
+    <div class="actions">
+      <button id="themeBtn" class="btn">Dark mode</button>
+      <button id="projectBtn" class="btn">Manage projects</button>
+      <button id="newBtn" class="btn primary">New task</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stats" class="stats" aria-label="Summary"></section>
+    <section class="panel"><h2>Project progress</h2><div id="progress"></div></section>
+    <section class="filters" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search task titles" aria-label="Search task titles">
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option>
+      </select>
+      <select id="projectFilter" aria-label="Filter by project"></select>
+    </section>
+    <section id="board" class="board" aria-label="Kanban board"></section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm">
+      <h2 id="formTitle">New task</h2>
+      <input type="hidden" name="id">
+      <label>Title<input name="title" required maxlength="80"></label>
+      <label>Description<textarea name="description" rows="3" maxlength="300"></textarea></label>
+      <div class="pair">
+        <label>Project<select name="project" required></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        <label>Due date<input type="date" name="due" required></label>
+      </div>
+      <label>Assignee<select name="assignee"></select></label>
+      <menu><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save task</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="projectDialog">
+    <h2>Projects</h2>
+    <ul id="projectList"></ul>
+    <form id="projectForm" class="row">
+      <input name="name" placeholder="New project name" aria-label="New project name" required maxlength="30">
+      <button class="btn primary">Add project</button>
+    </form>
+    <menu><button class="btn" data-close>Close</button></menu>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <p id="confirmText"></p>
+    <menu><button class="btn" data-close>Cancel</button><button id="confirmYes" class="btn danger">Delete</button></menu>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
